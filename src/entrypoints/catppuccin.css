@@ -1,9 +1,5 @@
 body,
-p,
-h1,
-h2,
-h3,
-h4,
+:is(p, h1, h2, h3, h4):not([data-sbp-box] *),
 .tab-bar,
 .profile-tabs .subheader {
   color: hsl(var(--ctp-text));
@@ -192,8 +188,12 @@ table thead {
   color: hsl(var(--ctp-text)) !important;
 }
 /* table *:not(.fc-list-event-dot) */
-table * {
+/* schoolbox's own tables lose their borders, but teacher tables (notes/articles) keep theirs */
+table:not(:is(article, .ck-content) table) * {
   border: none !important;
+}
+:is(article, .ck-content) table :is(td, th) {
+  border-color: hsla(var(--ctp-text), 0.2) !important;
 }
 .fc-toolbar {
   border-bottom: none !important;
@@ -452,10 +452,15 @@ section.content:has(iframe) {
 .fc-list-table {
   background-color: hsl(var(--ctp-surface0)) !important;
 }
-table tr th,
-table tr td {
+/* table cells: plain ones follow the theme. if a teacher coloured a cell it keeps that colour
+   + the dark text it was made with (unless they picked a text colour too).
+   white bg / black text counts as "plain" so pasted word tables don't flashbang you in dark mode */
+table tr :is(th, td):not([bgcolor]):not(:is([style*="background"]):not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) {
   color: hsl(var(--ctp-text)) !important;
   background: hsl(var(--ctp-surface0)) !important;
+}
+table tr :is(th, td):is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))):not(:is([style^="color"], [style*=" color"], [style*=";color"])) {
+  color: #1f1f1f !important;
 }
 .fc .fc-cell-shaded {
   background-color: hsl(var(--ctp-surface1)) !important;
@@ -478,10 +483,13 @@ table tr td {
   background-color: hsl(var(--ctp-surface1)) !important;
 }
 
-/* news articles */
-.island span[style]:not(a > span[style]):not(.tile > span[style]):not(.event-container > span[style]) {
-  color: hsl(var(--ctp-text)) !important;
+/* news + teacher notes: only fix the white bg / black text you get from pasting (they glare or
+   disappear in dark themes). any other colour the teacher picked stays. students complained lol */
+.island span:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]):not(:is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) *) {
   background-color: rgba(0, 0, 0, 0) !important;
+}
+.island span:is([style*="color: rgb(0, 0, 0)"], [style*="color:rgb(0,0,0)"], [style*="color: #000"], [style*="color:#000"], [style*="color: black"], [style*="color:black"], [style*="windowtext"]):not(:is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) *) {
+  color: hsl(var(--ctp-text)) !important;
 }
 .island a > span[style] {
   color: hsl(var(--ctp-accent)) !important;
@@ -500,9 +508,27 @@ article a:hover {
   text-decoration: underline !important;
 }
 
-article *:not(a):not(a *) {
-  background-color: transparent !important;
+/* pale boxes coloured via a class (text just inherited) -> dark text, same as normal schoolbox */
+[data-sbp-light-box] {
+  color: #1f1f1f !important;
+}
+
+/* normal article text just follows the theme */
+article *:not(a):not(a *):not([data-sbp-box]):not([data-sbp-box] *):not(:is([style^="color"], [style*=" color"], [style*=";color"])):not(:is([style^="color"], [style*=" color"], [style*=";color"]) *):not(:is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"])))):not(:is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) *) {
   color: hsl(var(--ctp-text)) !important;
+}
+article :is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]):not(:is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) *) {
+  background-color: transparent !important;
+}
+article :is([style*="color: rgb(0, 0, 0)"], [style*="color:rgb(0,0,0)"], [style*="color: #000"], [style*="color:#000"], [style*="color: black"], [style*="color:black"], [style*="windowtext"]):not(:is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) *) {
+  color: hsl(var(--ctp-text)) !important;
+}
+/* teacher-coloured boxes (banners, highlighted cells) keep their colour + dark text. RIP year 12 launch week bug */
+article :is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))):not(:is([style^="color"], [style*=" color"], [style*=";color"])) {
+  color: #1f1f1f !important;
+}
+article :is([bgcolor], [style*="background"]:not(:is([style*="background-color: rgb(255, 255, 255)"], [style*="background-color:rgb(255,255,255)"], [style*="background-color: #ffffff" i], [style*="background-color:#ffffff" i], [style*="background-color: #fff;" i], [style*="background-color:#fff;" i], [style$="background-color: #fff" i], [style$="background-color:#fff" i], [style*="background-color: white"], [style*="background-color:white"], [style*="background: white"], [style*="background:white"], [style*="background-color: transparent"], [style*="background-color:transparent"]))) *:not(a):not(:is([style^="color"], [style*=" color"], [style*=";color"])) {
+  color: inherit !important;
 }
 
 /* news title separator */
@@ -752,4 +778,26 @@ input[type="text"]:focus {
   --color-foreground-secondary: hsl(var(--ctp-surface1)) !important;
   --color-text-primary: hsl(var(--ctp-text)) !important;
   --color-text-secondary: hsl(var(--ctp-subtext0)) !important;
+}
+
+/* the ⋮ menu on class/group cards has to sit above the next row of cards.
+   schoolbox's sbx-core.css normally does this but we turn that file off while the theme is on */
+.v-card,
+.information-list > li {
+  position: relative;
+}
+.v-card:hover,
+.v-card:focus-within,
+.information-list > li:hover,
+.information-list > li:focus-within {
+  z-index: 20;
+  /* let the menu hang out past the card instead of getting chopped off */
+  overflow: visible !important;
+}
+.v-card:hover .card-content,
+.v-card:focus-within .card-content {
+  overflow: visible !important;
+}
+.v-card .card-content nav {
+  z-index: 21;
 }

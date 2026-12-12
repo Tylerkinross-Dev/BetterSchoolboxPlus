@@ -1,0 +1,37 @@
+/* the profile photo is a square pic with its own background so we can't make it see-through.
+   instead it becomes a round avatar in the middle of the bar and the bar shows around it
+   (glass, gradient, whatever), so it stops looking like a block glued on the end */
+
+#hybrid-bar #profile-drop,
+body.sbx-body #hybrid-bar #profile-drop {
+  background: transparent !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: visible !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#hybrid-bar #profile-drop > img {
+  width: 44px !important;
+  height: 44px !important;
+  max-width: none !important;
+  border-radius: 999px !important;
+  object-fit: cover;
+  object-position: center 20%;
+  box-shadow:
+    0 0 0 2px hsla(var(--ctp-accent, 140, 45%, 60%), 0.8),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+#hybrid-bar #profile-drop:hover > img {
+  transform: scale(1.07);
+  box-shadow:
+    0 0 0 3px hsl(var(--ctp-accent, 140, 45%, 60%)),
+    0 6px 16px rgba(0, 0, 0, 0.35);
+}

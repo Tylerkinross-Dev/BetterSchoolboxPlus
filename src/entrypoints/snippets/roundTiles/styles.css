@@ -1,0 +1,6 @@
+/* the little square quick-link tiles (classes, onedrive, canteen...) */
+.tile,
+.Schoolbox_Tile_Component_HomepageTileController {
+  border-radius: 10px !important;
+  overflow: clip;
+}

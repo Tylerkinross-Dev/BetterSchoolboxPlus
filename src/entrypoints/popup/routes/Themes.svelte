@@ -1,67 +1,61 @@
 <script lang="ts">
+  import { accentList, flavourList, getAccent, getPalette, hslCss } from "@/utils/palette";
   import { globalSettings } from "@/utils/storage";
-  import type { Accent, Flavour } from "@/utils/storage";
 
-  import Title from "../components/Title.svelte";
+  import Section from "../components/Section.svelte";
 
-  const flavours: Flavour[] = ["latte", "frappe", "macchiato", "mocha"];
-  const accents = [
-    "bg-ctp-rosewater",
-    "bg-ctp-flamingo",
-    "bg-ctp-pink",
-    "bg-ctp-mauve",
-    "bg-ctp-red",
-    "bg-ctp-maroon",
-    "bg-ctp-peach",
-    "bg-ctp-yellow",
-    "bg-ctp-green",
-    "bg-ctp-teal",
-    "bg-ctp-sky",
-    "bg-ctp-sapphire",
-    "bg-ctp-blue",
-    "bg-ctp-lavender",
-  ];
+  const greys = flavourList.slice(0, 4);
+  const pastels = flavourList.slice(4);
 
-  function cleanAccent(accent: string) {
-    return accent.replace("bg-ctp-", "");
-  }
+  let accents = $derived(
+    accentList.map((id) => ({ id, colour: hslCss(getAccent(globalSettings.state.themeFlavour, id)) })),
+  );
 </script>
 
-<div id="card">
-  <Title title="Themes" bind:checked={globalSettings.state.themes} />
-
-  <div id="flavours" class="my-6 flex rounded-xl py-2 text-ctp-text">
-    {#each flavours as flavour (flavour)}
+{#snippet swatches(list: typeof flavourList)}
+  <div class="grid w-full grid-cols-4 gap-2">
+    {#each list as flavour (flavour.id)}
+      {@const p = getPalette(flavour.id)}
       <button
-        class:active={globalSettings.state.themeFlavour === flavour}
-        class:navbutton-left={flavour === "latte"}
-        class:navbutton-right={flavour === "mocha"}
-        class:navbutton-center={flavour === "macchiato" || flavour === "frappe"}
-        onclick={() => {
-          globalSettings.state.themeFlavour = flavour;
-        }}>{flavour}</button>
+        class="flex flex-col items-center gap-1 rounded-xl p-1.5 text-xs text-ctp-text {globalSettings.state
+          .themeFlavour === flavour.id
+          ? 'bg-(--ctp-accent)/30 outline-2 outline-(--ctp-accent) outline-solid'
+          : 'bg-ctp-surface0 hover:bg-(--ctp-accent)/20'}"
+        onclick={() => (globalSettings.state.themeFlavour = flavour.id)}>
+        <span
+          class="flex h-10 w-full items-end gap-1 rounded-lg p-1.5"
+          style="background: {hslCss(p.base!)}; border: 1px solid {hslCss(p.surface1!)}">
+          <span class="h-2 w-6 rounded" style="background: {hslCss(p.text!)}"></span>
+          <span class="h-2 w-3 rounded" style="background: {hslCss(p.surface2!)}"></span>
+        </span>
+        {flavour.name}
+      </button>
     {/each}
   </div>
+{/snippet}
 
+<Section
+  id="colours-toggle"
+  title="Colours"
+  description="Repaint Schoolbox in the theme you pick. Switch off to keep Schoolbox's own colours."
+  bind:checked={globalSettings.state.themes}>
+
+  <h3 class="mb-2 w-full text-sm! font-medium text-ctp-subtext0">Greys</h3>
+  {@render swatches(greys)}
+
+  <h3 class="mt-4 mb-2 w-full text-sm! font-medium text-ctp-subtext0">Pastels</h3>
+  {@render swatches(pastels)}
+
+  <h3 class="mt-5 mb-3 w-full text-sm! font-medium text-ctp-subtext0">Highlight colour</h3>
   <div id="palette">
-    {#each accents as accent (accent)}
+    {#each accents as accent (accent.id)}
       <button
-        class={accent}
-        class:current={globalSettings.state.themeAccent === cleanAccent(accent)}
-        aria-label={cleanAccent(accent)}
-        title={cleanAccent(accent)}
-        onclick={() => {
-          globalSettings.state.themeAccent = cleanAccent(accent) as Accent;
-        }}></button>
+        style="background: {accent.colour}"
+        class:current={globalSettings.state.themeAccent === accent.id}
+        aria-label={accent.id}
+        title={accent.id}
+        onclick={() => (globalSettings.state.themeAccent = accent.id)}></button>
     {/each}
   </div>
 
-  <p class="text-sm font-normal text-ctp-subtext0">
-    note: enabling themes disables Sonar UI
-    <br/>
-    to track progress on the Sonar UI implementation please
-    see <a href="https://github.com/schooltape/schooltape/issues/393" class="text-(--ctp-accent) hover:underline" target="_blank">issue #393</a>
-    <br />
-    read the <a href="https://schooltape.github.io/blog/sonar-ui" class="text-(--ctp-accent) hover:underline" target="_blank">blog post</a> for more information
-  </p>
-</div>
+</Section>

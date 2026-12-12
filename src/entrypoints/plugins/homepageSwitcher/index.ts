@@ -13,8 +13,8 @@ export type Settings = {
 export default new Plugin<Settings>(
   {
     id: "homepageSwitcher",
-    name: "Homepage Switcher",
-    description: "The logo will switch to existing Schoolbox homepage when available.",
+    name: "Reuse Home Tab",
+    description: "Clicking the Schoolbox logo jumps to a Schoolbox Home tab you already have open, instead of opening another one.",
   },
   false,
   {

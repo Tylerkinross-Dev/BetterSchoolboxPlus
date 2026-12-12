@@ -26,3 +26,10 @@ dist
 *.njsproj
 *.sln
 *.sw?
+
+# private: store listing, screenshots, built zips and personal notes
+store/
+docs/
+
+# local editor/tool settings
+.claude/

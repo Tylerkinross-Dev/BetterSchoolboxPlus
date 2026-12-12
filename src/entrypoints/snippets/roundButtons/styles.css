@@ -1,0 +1,32 @@
+/* buttons all over schoolbox (not the little icon tiles) */
+.button:not(.icon-search):not(.mark-all-read) {
+  border-radius: 10px !important;
+  overflow: clip;
+}
+
+/* advanced search button */
+.icon-search.button {
+  border-radius: 0px 0px 10px 10px !important;
+}
+
+/* see all notifications button */
+#message-list > li > a.button:not(.mark-all-read) {
+  border-radius: 0px 0px 10px 10px !important;
+}
+
+/* action buttons */
+.actions-small-3 > nav a[class*="icon-"]:hover,
+.actions-small-3 > nav a[class^="icon-"]:hover,
+.island .row.actions-small-3 > nav a[class*="icon-"]:hover,
+.island .row.actions-small-3 > nav a[class^="icon-"]:hover,
+.left-off-canvas-menu .left-menu-dock:hover {
+  border-radius: 10px;
+}
+
+/* calendar buttons */
+.fc-button-group > button:first-child {
+  border-radius: 10px 0px 0px 10px;
+}
+.fc-button-group > button:last-child {
+  border-radius: 0px 10px 10px 0px;
+}

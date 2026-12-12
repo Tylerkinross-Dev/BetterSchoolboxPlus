@@ -5,7 +5,7 @@ export default new Snippet(
   {
     id: "hidePwaPrompt",
     name: "Hide PWA Prompt",
-    description: "Hide the prompt in the notifications menu to install Schoolbox as a PWA and enable notifications.",
+    description: "Hides the ‘install Schoolbox as an app’ pop-up in notifications.",
   },
   true,
   styles,

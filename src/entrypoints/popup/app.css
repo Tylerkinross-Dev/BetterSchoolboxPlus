@@ -1,15 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
-
 @import "tailwindcss";
 @import "@catppuccin/tailwindcss/mocha.css";
 
 body {
-  width: 450px; /* max: 1000px */
+  width: 400px; /* Chrome popups: max 800 x 600 */
   @apply bg-ctp-base font-lexend text-base text-ctp-text;
 }
 
 @theme {
-  --font-lexend: "Lexend", sans-serif;
+  --font-lexend: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --animate-zoom-in: zoom-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
   @keyframes zoom-in {
@@ -50,44 +48,45 @@ body {
     @apply bg-(--ctp-accent)/40;
   }
 
-  #navbar a.active {
-    @apply bg-(--ctp-accent)/40;
-  }
-
   #navbar a {
-    @apply bg-ctp-surface0;
+    @apply transition-colors duration-200 hover:bg-(--ctp-accent)/20 hover:text-ctp-text;
   }
 
-  #card {
-    @apply flex w-full flex-col items-center justify-center rounded-3xl bg-ctp-mantle bg-linear-to-b p-6 shadow-xl outline-2 outline-(--ctp-accent) outline-solid;
+  #navbar a.active {
+    @apply bg-(--ctp-accent)/30 text-ctp-text;
   }
 
-  #card h1 {
-    @apply bg-linear-to-r from-ctp-blue to-ctp-teal bg-clip-text text-5xl font-bold text-transparent;
-
-    &.ctp {
-      background-image: linear-gradient(
-        to right,
-        var(--catppuccin-color-red),
-        var(--catppuccin-color-peach),
-        var(--catppuccin-color-yellow),
-        var(--catppuccin-color-green),
-        var(--catppuccin-color-blue),
-        var(--catppuccin-color-mauve)
-      );
-    }
+  #card,
+  .card {
+    @apply flex w-full flex-col items-center justify-center rounded-2xl bg-ctp-mantle p-4 shadow-sm outline-1 outline-ctp-surface0 outline-solid;
   }
 
   #card h2 {
-    @apply text-4xl font-semibold text-(--ctp-accent);
+    @apply text-2xl font-semibold text-ctp-text;
   }
 
-  #card h3 {
-    @apply text-2xl font-medium;
+  #card h3,
+  .card h3 {
+    @apply text-lg font-medium;
   }
 
-  #card p {
+  #card p,
+  .card p {
     @apply font-bold;
+  }
+
+  /* the big on/off lever on home */
+  .lever {
+    @apply relative h-9 w-16 shrink-0 cursor-pointer rounded-full bg-ctp-surface1 shadow-inner transition-colors duration-300;
+  }
+  .lever .knob {
+    @apply absolute top-1 left-1 size-7 rounded-full bg-ctp-text shadow-md transition-all duration-300;
+  }
+  .lever.on {
+    @apply bg-(--ctp-accent);
+  }
+  .lever.on .knob {
+    @apply left-8 bg-ctp-crust;
   }
 
   .highlight {
@@ -111,7 +110,7 @@ body {
   }
 
   #palette {
-    @apply mb-8 grid auto-rows-auto grid-cols-7 justify-items-center gap-4;
+    @apply mb-8 grid auto-rows-auto grid-cols-8 justify-items-center gap-4;
   }
 
   #palette > * {

@@ -1,0 +1,71 @@
+/* keeps schoolbox's full-width search but gives the typing area a rounded pill outline when it
+   opens, so people actually know they can type there. colours follow the theme */
+
+.sbx-header-search:hover .sbx-search-input,
+.sbx-header-search.focus .sbx-search-input {
+  align-items: center;
+}
+
+.sbx-header-search:hover .sbx-search-input input[type="text"].sbx-search-input__field,
+.sbx-header-search.focus .sbx-search-input input[type="text"].sbx-search-input__field {
+  /* schoolbox makes the field full width so it runs under the search button.
+     take off 16px left + 12px right so both round ends of the pill show */
+  box-sizing: border-box !important;
+  width: calc(100% - 28px) !important;
+  max-width: calc(100% - 28px) !important;
+  height: 46px !important;
+  line-height: 46px !important;
+  margin: 0 12px 0 16px !important;
+  padding: 0 20px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid hsla(var(--ctp-accent, 140, 45%, 60%), 0.6) !important;
+  background: hsl(var(--ctp-surface0, 0, 0%, 24%)) !important;
+  color: hsl(var(--ctp-text, 0, 0%, 92%)) !important;
+  box-shadow: none !important;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* little glow while you type, fancy */
+.sbx-header-search.focus .sbx-search-input input[type="text"].sbx-search-input__field,
+.sbx-header-search .sbx-search-input input[type="text"].sbx-search-input__field:focus {
+  border-color: hsl(var(--ctp-accent, 140, 45%, 60%)) !important;
+  box-shadow: 0 0 0 3px hsla(var(--ctp-accent, 140, 45%, 60%), 0.25) !important;
+  outline: none !important;
+}
+
+.sbx-header-search:hover ::placeholder,
+.sbx-header-search.focus ::placeholder {
+  color: hsl(var(--ctp-subtext0, 0, 0%, 72%)) !important;
+}
+
+/* results: rounded card under the pill with the same outline so it looks like one thing.
+   left edge matches the pill's 16px inset, right edge stops where the pill does */
+.sbx-header-search__results {
+  margin: 8px calc(var(--sbx-header-button-width, 4.5rem) + 12px) 0 16px !important;
+  border: 1.5px solid hsla(var(--ctp-accent, 140, 45%, 60%), 0.6) !important;
+  border-radius: 20px !important;
+  overflow: hidden;
+  background: hsl(var(--ctp-surface0, 0, 0%, 24%)) !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* section headings ("showing 5 of 7 matching users") */
+.sbx-header-search__results h3 {
+  padding: 12px 20px !important;
+  font-size: 14px !important;
+  color: hsl(var(--ctp-subtext0, 0, 0%, 72%)) !important;
+  background: hsla(var(--ctp-accent, 140, 45%, 60%), 0.08) !important;
+}
+
+/* result rows: softer dividers + rounded hover highlight */
+.sbx-header-search__results .sbx-card {
+  border-color: hsla(var(--ctp-text, 0, 0%, 92%), 0.08) !important;
+  background: transparent !important;
+  transition: background-color 0.15s ease;
+}
+.sbx-header-search__results a:hover .sbx-card,
+.sbx-header-search__results .sbx-card:hover {
+  background: hsla(var(--ctp-accent, 140, 45%, 60%), 0.12) !important;
+}

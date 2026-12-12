@@ -1,20 +1,146 @@
-import { browser, defineContentScript } from "#imports";
-import {
-  hasChanged,
-  injectCatppuccin,
-  injectStylesheet,
-  injectUserSnippet,
-  onSchoolboxPage,
-  sendMessage,
-  uninjectCatppuccin,
-  uninjectStylesheet,
-  uninjectUserSnippet,
-} from "@/utils";
+import { defineContentScript } from "#imports";
+import { buildColourCss, hasChanged, onSchoolboxPage, sendMessage } from "@/utils";
 import { EXCLUDE_MATCHES } from "@/utils/constants";
+import { disableMenuFix, enableMenuFix } from "@/utils/menuFix";
+import { stopTeacherColours, watchTeacherColours } from "@/utils/teacherColours";
 import type { SettingsV2 } from "@/utils/storage";
 import { globalSettings } from "@/utils/storage";
-import type { WatchCallback } from "wxt/utils/storage";
-import cssUrl from "./catppuccin.css?url";
+import themeCss from "./catppuccin.css?inline";
+
+// anti-flicker hack: schoolbox used to flash its normal look before the theme kicked in.
+// so we keep a copy of the theme in the site's localStorage (instant, unlike extension storage)
+// and slap it on straight away, then check the real settings after. pls work
+const CACHE_KEY = "stylebox-theme";
+const THEME_ATTR = "data-stylebox-theme";
+
+// schoolbox's newer "sonar" stylesheets fight with the theme so we hold them back while it's on
+const isSonarSheet = (node: Node): node is HTMLLinkElement =>
+  node instanceof HTMLLinkElement && /sbx-core\.css|skin\.css\.php/.test(node.href);
+
+const heldSheets: HTMLLinkElement[] = [];
+let sheetWatcher: MutationObserver | null = null;
+
+function holdSheet(link: HTMLLinkElement) {
+  if (heldSheets.includes(link)) return;
+  heldSheets.push(link);
+  link.remove();
+}
+
+// our <style>s have to stay AFTER schoolbox's sheets or theirs win. css is a popularity contest and last one wins
+function keepThemeLast() {
+  const parent = document.head ?? document.documentElement;
+  for (const kind of ["base", "colours"]) {
+    const style = document.querySelector<HTMLStyleElement>(`style[${THEME_ATTR}="${kind}"]`);
+    if (!style) continue;
+    if (style.parentNode !== parent || hasForeignSheetAfter(style)) parent.appendChild(style);
+  }
+}
+
+const isOurs = (el: Element) => el.hasAttribute(THEME_ATTR) || el.hasAttribute("data-schooltape");
+const isSheet = (node: Node): node is HTMLElement =>
+  (node instanceof HTMLLinkElement && /stylesheet/i.test(node.rel)) || node instanceof HTMLStyleElement;
+
+function hasForeignSheetAfter(el: Element) {
+  for (let next = el.nextElementSibling; next; next = next.nextElementSibling) {
+    if (isSheet(next) && !isOurs(next)) return true;
+  }
+  return false;
+}
+
+function onAdded(mutations: MutationRecord[]) {
+  let moved = false;
+  for (const m of mutations) {
+    for (const node of m.addedNodes) {
+      if (isSonarSheet(node)) holdSheet(node);
+      else if (!moved && isSheet(node) && !isOurs(node)) {
+        keepThemeLast();
+        moved = true;
+      }
+    }
+  }
+}
+
+function blockSonar() {
+  document.querySelectorAll("link").forEach((link) => isSonarSheet(link) && holdSheet(link));
+  keepThemeLast();
+  if (sheetWatcher) return;
+
+  // while loading, watch everything (stylesheets can pop up anywhere)
+  sheetWatcher = new MutationObserver(onAdded);
+  sheetWatcher.observe(document.documentElement, { childList: true, subtree: true });
+
+  // after load just watch <head> (cheap) in case schoolbox sneaks more in
+  const settle = () => {
+    document.querySelectorAll("link").forEach((link) => isSonarSheet(link) && holdSheet(link));
+    keepThemeLast();
+    sheetWatcher?.disconnect();
+    sheetWatcher = new MutationObserver(onAdded);
+    if (document.head) sheetWatcher.observe(document.head, { childList: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", settle, { once: true });
+  else settle();
+}
+
+function restoreSonar() {
+  sheetWatcher?.disconnect();
+  sheetWatcher = null;
+  const parent = document.head ?? document.documentElement;
+  for (const link of heldSheets) parent.appendChild(link);
+  heldSheets.length = 0;
+}
+
+function setStyle(kind: "base" | "colours", css: string) {
+  let style = document.querySelector<HTMLStyleElement>(`style[${THEME_ATTR}="${kind}"]`);
+  if (!style) {
+    style = document.createElement("style");
+    style.setAttribute(THEME_ATTR, kind);
+    (document.head ?? document.documentElement).appendChild(style);
+  }
+  if (style.textContent !== css) style.textContent = css;
+}
+
+function applyTheme(colours: string) {
+  setStyle("base", themeCss);
+  setStyle("colours", colours);
+  blockSonar();
+  enableMenuFix();
+  watchTeacherColours();
+}
+
+function removeTheme() {
+  document.querySelectorAll(`style[${THEME_ATTR}]`).forEach((el) => el.remove());
+  restoreSonar();
+  disableMenuFix();
+  stopTeacherColours();
+}
+
+function readCache(): string | null {
+  try {
+    return localStorage.getItem(CACHE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(colours: string | null) {
+  try {
+    if (colours) localStorage.setItem(CACHE_KEY, colours);
+    else localStorage.removeItem(CACHE_KEY);
+  } catch {
+    // storage blocked? whatever, theme just loads a bit later
+  }
+}
+
+function sync(settings: SettingsV2) {
+  if (settings.global && settings.themes) {
+    const colours = buildColourCss(settings.themeFlavour, settings.themeAccent);
+    applyTheme(colours);
+    writeCache(colours);
+  } else {
+    removeTheme();
+    writeCache(null);
+  }
+}
 
 export default defineContentScript({
   matches: ["<all_urls>"],
@@ -22,96 +148,27 @@ export default defineContentScript({
   runAt: "document_start",
   excludeMatches: EXCLUDE_MATCHES,
   async main() {
-    // if not on Schoolbox page
-    if (!(await onSchoolboxPage())) return;
+    // 1. instant: copy only exists on schoolbox sites where the theme was on last time
+    const cached = readCache();
+    if (cached) applyTheme(cached);
 
-    const updateThemes: WatchCallback<SettingsV2> = async (newValue, oldValue) => {
-      // if global or themes was changed
-      if (hasChanged(newValue, oldValue, ["global", "themes", "themeFlavour", "themeAccent"])) {
-        if (newValue.global && newValue.themes) {
-          injectThemes();
-          injectCatppuccin();
-        } else {
-          uninjectThemes();
-          uninjectCatppuccin();
-        }
+    // 2. double check with the real settings
+    if (!(await onSchoolboxPage())) {
+      if (cached) {
+        removeTheme();
+        writeCache(null);
       }
-    };
-
-    const updateUserSnippets: WatchCallback<SettingsV2> = async (newValue, oldValue) => {
-      // if global or userSnippets were changed
-      if (hasChanged(newValue, oldValue, ["global", "userSnippets"])) {
-        // uninject removed snippets
-        if (oldValue) {
-          for (const id of Object.keys(oldValue.userSnippets)) {
-            if (!newValue.userSnippets[id]) {
-              uninjectUserSnippet(id);
-            }
-          }
-        }
-
-        // inject/uninject current snippets
-        for (const [id, userSnippet] of Object.entries(newValue.userSnippets)) {
-          if (newValue.global && newValue.snippets && userSnippet.toggle) {
-            injectUserSnippet(id);
-          } else {
-            uninjectUserSnippet(id);
-          }
-        }
-      }
-    };
-
-    const sbxStylesheets: HTMLLinkElement[] = [];
-    const injectThemes = () => {
-      // @ts-expect-error unlisted CSS not a PublicPath
-      injectStylesheet(browser.runtime.getURL(cssUrl), "themes");
-
-      // disable Sonar UI
-      let sbxCore = document.querySelector<HTMLLinkElement>('head > link[href*="sbx-core.css"]');
-      let sbxSkin = document.querySelector<HTMLLinkElement>('head > link[href*="skin.css.php"]');
-      if (sbxCore && sbxSkin) {
-        // it is important these are in this order
-        sbxStylesheets.push(sbxSkin, sbxCore);
-        sbxSkin.remove();
-        sbxCore.remove();
-      }
-    };
-    const uninjectThemes = () => {
-      uninjectStylesheet("themes");
-
-      // enable Sonar UI
-      while (sbxStylesheets.length > 0) {
-        let link = sbxStylesheets.pop();
-        if (link) document.head.appendChild(link);
-      }
-    };
-
-    // storage listeners for hot reload
-    globalSettings.watch((newValue, oldValue) => {
-      updateThemes(newValue, oldValue);
-      updateUserSnippets(newValue, oldValue);
-    });
+      return;
+    }
 
     const settings = await globalSettings.get();
-    if (settings.global && (await onSchoolboxPage())) {
-      // inject themes
-      if (settings.themes) {
-        injectThemes();
-        injectCatppuccin();
-      }
+    sync(settings);
 
-      // inject user snippets
-      if (settings.snippets) {
-        const userSnippets = (await globalSettings.get()).userSnippets;
-        for (const [id, snippet] of Object.entries(userSnippets)) {
-          if (snippet.toggle) {
-            injectUserSnippet(id);
-          }
-        }
-      }
+    // live updates when you change stuff in the popup
+    globalSettings.watch((newValue, oldValue) => {
+      if (hasChanged(newValue, oldValue, ["global", "themes", "themeFlavour", "themeAccent"])) sync(newValue);
+    });
 
-      // update icon
-      sendMessage({ type: "updateIcon" });
-    }
+    if (settings.global) sendMessage({ type: "updateIcon" });
   },
 });

@@ -8,8 +8,8 @@ const PLUGIN_ID = `plugin-${ID}`;
 export default new Plugin(
   {
     id: ID,
-    name: "Scroll Segments",
-    description: "Segments the Schoolbox page into scrollable sections.",
+    name: "Smooth Sections",
+    description: "Splits the home page into neat scrollable sections.",
   },
   true,
   null,

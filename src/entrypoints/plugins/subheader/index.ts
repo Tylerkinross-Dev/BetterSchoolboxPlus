@@ -19,8 +19,8 @@ export type Settings = {
 export default new Plugin<Settings>(
   {
     id: ID,
-    name: "Subheader Revamp",
-    description: "Adds a clock and current period info to the subheader.",
+    name: "Clock and Lesson Info",
+    description: "Shows a live clock and your current lesson at the top of the home page.",
   },
   true,
   {

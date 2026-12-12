@@ -14,8 +14,8 @@ export type Settings = {
 export default new Plugin<Settings>(
   {
     id: "scrollPeriod",
-    name: "Scroll Period",
-    description: "Scrolls to the current period on the timetable.",
+    name: "Jump to Current Lesson",
+    description: "Scrolls the timetable to the lesson happening right now.",
   },
   true,
   {

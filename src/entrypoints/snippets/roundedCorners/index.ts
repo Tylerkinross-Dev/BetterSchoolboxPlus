@@ -4,8 +4,8 @@ import styles from "./styles.css?inline";
 export default new Snippet(
   {
     id: "roundedCorners",
-    name: "Rounded Corners",
-    description: "Rounds most corners in the UI.",
+    name: "Round the panels",
+    description: "Gives the big boxes softer corners: news, timetable, calendar, notifications and class page sections.",
   },
   true,
   styles,

@@ -1,7 +1,20 @@
 export type BackgroundMessage =
   | { type: "resetSettings" }
   | { type: "updateIcon" }
-  | { type: "toTab"; url: string, closeIfFound: boolean };
+  | { type: "toTab"; url: string; closeIfFound: boolean }
+  // grab an image (eg the school logo) and send it back as a data: url to dodge cross-site rules
+  | { type: "fetchImage"; url: string };
+
+// a saved bundle of settings you can switch between
+export interface Profile {
+  name: string;
+  data: Record<string, unknown>;
+}
+
+export interface Profiles {
+  active: string;
+  list: Record<string, Profile>;
+}
 
 // global
 export interface SettingsV1 {
@@ -30,8 +43,9 @@ export interface SettingsV2 {
   userSnippets: Record<string, UserSnippet>;
 }
 
-export type Flavour = "latte" | "frappe" | "macchiato" | "mocha";
+export type Flavour = "ash" | "slate" | "charcoal" | "onyx" | "latte" | "frappe" | "macchiato" | "mocha";
 export type Accent =
+  | "silver"
   | "rosewater"
   | "flamingo"
   | "pink"
@@ -46,15 +60,6 @@ export type Accent =
   | "sapphire"
   | "blue"
   | "lavender";
-
-export interface UpdatedBadges {
-  icon: boolean;
-  changelog: boolean;
-}
-
-export interface Motd {
-  motd: string;
-}
 
 export interface SchoolboxUrls {
   urls: string[];

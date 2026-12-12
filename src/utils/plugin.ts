@@ -9,6 +9,8 @@ export class Plugin<T extends Record<string, unknown> | undefined = undefined> {
   private injected = false;
   public toggle: StorageState<Toggle>;
   public settings!: T;
+  // settings the page saves itself (eg which sections are folded) that shouldn't redraw everything
+  public quietSettings: string[] = [];
 
   constructor(
     public meta: {
@@ -21,6 +23,8 @@ export class Plugin<T extends Record<string, unknown> | undefined = undefined> {
     private injectCallback: (settings: T) => Promise<void> | void,
     private uninjectCallback: (settings: T) => Promise<void> | void,
     private elementsToWaitFor: string[] = [],
+    // true = ignores the extras on/off switch (layout + background use this)
+    public independent = false,
   ) {
     // init plugin storage
     this.toggle = new StorageState(
@@ -77,8 +81,9 @@ export class Plugin<T extends Record<string, unknown> | undefined = undefined> {
     });
     this.toggle.watch(this.reload.bind(this));
     if (this.settings) {
-      for (const setting of Object.values(this.settings)) {
+      for (const [key, setting] of Object.entries(this.settings)) {
         if (!(setting instanceof StorageState)) continue;
+        if (this.quietSettings.includes(key)) continue;
         setting.watch(this.reload.bind(this));
       }
     }
@@ -108,7 +113,7 @@ export class Plugin<T extends Record<string, unknown> | undefined = undefined> {
     const settings = await globalSettings.get();
     const toggle = await this.toggle.get();
 
-    return settings.global && settings.plugins && toggle.toggle;
+    return settings.global && (this.independent || settings.plugins) && toggle.toggle;
   }
 
   private allElementsPresent() {

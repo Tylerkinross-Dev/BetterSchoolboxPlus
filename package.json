@@ -1,11 +1,10 @@
 {
-  "name": "schooltape",
-  "version": "4.5.7",
+  "name": "better-schoolbox-plus",
+  "version": "1.2.8",
   "private": true,
-  "description": "Schooltape is a free, open-source, web extension that allows you to customise the look, feel, and functionality of Schoolbox!",
-  "homepage": "https://schooltape.github.io",
-  "license": "MIT",
-  "author": "42willow",
+  "description": "Restyle Schoolbox your way: grey and pastel themes, custom backgrounds, tidy top tabs, a fold-away sidebar and profiles. Based on Schooltape.",
+  "license": "GPL-3.0-only",
+  "author": "Tyler Kinross",
   "type": "module",
   "scripts": {
     "build": "wxt build",
@@ -47,5 +46,9 @@
   },
   "patchedDependencies": {
     "vite@8.0.0": "patches/vite@8.0.0.patch"
-  }
+  },
+  "contributors": [
+    "42willow (original Schooltape author)"
+  ],
+  "homepage": "https://tylerkinross.dev"
 }

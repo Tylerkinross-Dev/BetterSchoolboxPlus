@@ -19,7 +19,7 @@ export default new Plugin<Settings>(
   {
     id: ID,
     name: "Modern Icons",
-    description: "Modernises the icons in the navigation bar and menu.",
+    description: "Swaps the menu icons for cleaner, modern ones.",
   },
   true,
   {

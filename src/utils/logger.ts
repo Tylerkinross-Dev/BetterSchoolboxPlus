@@ -3,7 +3,7 @@ function print(method: (...args: unknown[]) => void, ...args: unknown[]) {
 
   const css = "background: #7fd4fa; color: #051d29; border-radius:10px";
 
-  method("%c schooltape ", css, ...args);
+  method("%c better schoolbox+ ", css, ...args);
 }
 
 export const logger = {

@@ -5,8 +5,8 @@ export default new Snippet(
   {
     id: "hidePfp",
     name: "Hide Profile Picture",
-    description: "Hide your profile picture across Schoolbox.",
+    description: "Hides your profile photo and shows a plain guest picture instead.",
   },
-  true,
+  false,
   styles,
 );

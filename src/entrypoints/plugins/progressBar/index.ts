@@ -10,8 +10,8 @@ const PLUGIN_ID = `plugin-${ID}`;
 export default new Plugin(
   {
     id: ID,
-    name: "Progress Bar",
-    description: "Displays a progress bar below the timetable to show the time of the day.",
+    name: "Day Progress Bar",
+    description: "Shows a bar under the timetable with how far through the school day you are.",
   },
   true,
   null,

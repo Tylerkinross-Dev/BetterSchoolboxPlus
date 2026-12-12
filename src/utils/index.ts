@@ -1,7 +1,7 @@
 import { browser } from "#imports";
-import { flavorEntries } from "@catppuccin/palette";
 import { logger } from "./logger";
-import type { BackgroundMessage } from "./storage";
+import { getAccent, getPalette, hslParts } from "./palette";
+import type { BackgroundMessage, SettingsV2 } from "./storage";
 import { globalSettings, schoolboxUrls } from "./storage";
 
 export const dataAttr = (id: string) => `[data-schooltape="${id}"]`;
@@ -20,13 +20,26 @@ export function injectInlineStyles(styleText: string, id: string) {
   const style = document.createElement("style");
   style.textContent = styleText;
   setDataAttr(style, `inline-${id}`);
-  document.head.appendChild(style);
+  // at document_start <head> might not exist yet, <html> works fine though
+  (document.head ?? document.documentElement).appendChild(style);
 }
 
 export function uninjectInlineStyles(id: string) {
   logger.info(`uninjecting styles with id ${id}`);
   const style = document.querySelector(dataAttr(`inline-${id}`));
-  if (style) document.head.removeChild(style);
+  style?.remove();
+}
+
+// turns the theme colours into css variables
+export function buildColourCss(flavour: SettingsV2["themeFlavour"], accent: SettingsV2["themeAccent"]): string {
+  const palette = getPalette(flavour);
+  let styleText = ":root {\n";
+  for (const [colorName, hsl] of Object.entries(palette)) {
+    styleText += `--ctp-${colorName}: ${hslParts(hsl)};\n`;
+  }
+  styleText += `--ctp-accent: ${hslParts(getAccent(flavour, accent))};\n`;
+  styleText += "}";
+  return styleText;
 }
 
 export async function injectCatppuccin() {
@@ -34,18 +47,9 @@ export async function injectCatppuccin() {
   const flavour = settings.themeFlavour;
   const accent = settings.themeAccent;
 
-  logger.info(`injecting catppuccin: ${flavour} ${accent}`);
-  let styleText = ":root {";
-  const flavourArray = flavorEntries.find((entry) => entry[0] === flavour);
-  if (flavourArray) {
-    flavourArray[1].colorEntries.map(([colorName, { hsl }]) => {
-      styleText += `--ctp-${colorName}: ${hsl.h}, ${hsl.s * 100}%, ${hsl.l * 100}%;\n`;
-      if (colorName === accent) {
-        styleText += `--ctp-accent: ${hsl.h}, ${hsl.s * 100}%, ${hsl.l * 100}%;\n`;
-      }
-    });
-  }
-  styleText += "}";
+  logger.info(`injecting theme colours: ${flavour} ${accent}`);
+  const styleText = buildColourCss(flavour, accent);
+  uninjectInlineStyles("catppuccin");
   injectInlineStyles(styleText, "catppuccin");
 }
 
@@ -72,50 +76,6 @@ export function uninjectStylesheet(id: string) {
 
   const link = document.querySelector(dataAttr(`stylesheet-${id}`));
   if (link) document.head.removeChild(link);
-}
-
-export async function injectUserSnippet(id: string) {
-  logger.info(`injecting user snippet with id ${id}`);
-
-  const userSnippets = (await globalSettings.get()).userSnippets;
-  const snippet = userSnippets[id];
-
-  if (!snippet) {
-    logger.error(`user snippet with id ${id} not found, aborting`);
-    return;
-  }
-
-  if (!snippet.toggle) {
-    logger.error(`trying to inject user snippet with id ${id} which is disabled, aborting`);
-    return;
-  }
-
-  // check not already injected
-  if (document.querySelector(dataAttr(`userSnippet-${id}`))) {
-    logger.info(`user snippet with id ${id} already injected, aborting`);
-    return;
-  }
-
-  // inject user snippet
-  const response = await fetch(`https://gist.githubusercontent.com/${snippet.author}/${id}/raw`);
-  const css = await response.text();
-  const style = document.createElement("style");
-
-  style.textContent = css;
-  setDataAttr(style, `userSnippet-${id}`);
-  document.head.appendChild(style);
-
-  logger.info(`injected user snippet with id ${id}`);
-}
-
-export function uninjectUserSnippet(id: string) {
-  logger.info(`uninjecting user snippet with id ${id}`);
-
-  const style = document.querySelector(dataAttr(`userSnippet-${id}`));
-  if (!style) return;
-
-  document.head.removeChild(style);
-  logger.info(`uninjected user snippet with id ${id}`);
 }
 
 export function hasChanged<T>(newValue: T, oldValue: T, keys: (keyof T)[]) {

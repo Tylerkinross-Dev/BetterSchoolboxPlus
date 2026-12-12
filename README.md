@@ -1,119 +1,101 @@
 <h3 align="center">
-	<img src="assets/schooltape-logo.png" width="100" alt="Logo"/><br/>
+	<img src="assets/logo.png" width="100" alt="Logo"/><br/>
 	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
-	Schooltape
+	Better Schoolbox+
 	<img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/misc/transparent.png" height="30" width="0px"/>
 </h3>
 
 <h6 align="center">
-  <a href="https://schooltape.github.io">Website</a>
+  <a href="https://tylerkinross.dev">Website</a>
   ·
-  <a href="https://github.com/schooltape/schooltape">Extension</a>
+  <a href="https://github.com/Tylerkinross-Dev/BetterSchoolboxPlus">Extension</a>
 </h6>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/palette/macchiato.png" width="400" />
+  <a href="https://github.com/Tylerkinross-Dev/BetterSchoolboxPlus/stargazers"><img src="https://img.shields.io/github/stars/Tylerkinross-Dev/BetterSchoolboxPlus?colorA=2a2a2a&colorB=a6e3a1&style=for-the-badge&logo=github&logoColor=e0e0e0"></a>
+  <a href="https://github.com/Tylerkinross-Dev/BetterSchoolboxPlus/issues"><img src="https://img.shields.io/github/issues/Tylerkinross-Dev/BetterSchoolboxPlus?colorA=2a2a2a&colorB=fab387&style=for-the-badge&logo=github&logoColor=e0e0e0"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/license-GPL--3.0-a6e3a1?colorA=2a2a2a&style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/schooltape/schooltape/stargazers"><img src="https://img.shields.io/github/stars/schooltape/schooltape?colorA=363a4f&colorB=b7bdf8&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KPHBhdGggZD0iTTIzNS4yNCw4NC4zOGwtMjguMDYsMjMuNjgsOC41NiwzNS4zOWExMy4zNCwxMy4zNCwwLDAsMS01LjA5LDEzLjkxLDEzLjU0LDEzLjU0LDAsMCwxLTE1LC42OUwxNjQsMTM5bC0zMS42NSwxOS4wNmExMy41MSwxMy41MSwwLDAsMS0xNS0uNjksMTMuMzIsMTMuMzIsMCwwLDEtNS4xLTEzLjkxbDguNTYtMzUuMzlMOTIuNzYsODQuMzhhMTMuMzksMTMuMzksMCwwLDEsNy42Ni0yMy41OGwzNi45NC0yLjkyLDE0LjIxLTMzLjY2YTEzLjUxLDEzLjUxLDAsMCwxLDI0Ljg2LDBsMTQuMjEsMzMuNjYsMzYuOTQsMi45MmExMy4zOSwxMy4zOSwwLDAsMSw3LjY2LDIzLjU4Wk04OC4xMSwxMTEuODlhOCw4LDAsMCwwLTExLjMyLDBMMTguMzQsMTcwLjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1OC40NS01OC40NUE4LDgsMCwwLDAsODguMTEsMTExLjg5Wm0tLjUsNjEuMTlMMzQuMzQsMjI2LjM0YTgsOCwwLDAsMCwxMS4zMiwxMS4zMmw1My4yNi01My4yN2E4LDgsMCwwLDAtMTEuMzEtMTEuMzFabTczLTEtNTQuMjksNTQuMjhhOCw4LDAsMCwwLDExLjMyLDExLjMybDU0LjI4LTU0LjI4YTgsOCwwLDAsMC0xMS4zMS0xMS4zMloiIHN0eWxlPSJmaWxsOiAjQ0FEM0Y1OyIvPgo8L3N2Zz4="></a>
-  <a href="https://github.com/schooltape/schooltape/releases/latest"><img src="https://img.shields.io/github/v/release/schooltape/schooltape?colorA=363a4f&colorB=a6da95&style=for-the-badge&logo=github&logoColor=cad3f5"></a>
-  <a href="https://github.com/schooltape/schooltape/issues"><img src="https://img.shields.io/github/issues/schooltape/schooltape?colorA=363a4f&colorB=f5a97f&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KPHBhdGggZD0iTTIxNiwzMlYxOTJhOCw4LDAsMCwxLTgsOEg3MmExNiwxNiwwLDAsMC0xNiwxNkgxOTJhOCw4LDAsMCwxLDAsMTZINDhhOCw4LDAsMCwxLTgtOFY1NkEzMiwzMiwwLDAsMSw3MiwyNEgyMDhBOCw4LDAsMCwxLDIxNiwzMloiIHN0eWxlPSJmaWxsOiAjQ0FEM0Y1OyIvPgo8L3N2Zz4="></a>
-  <a href="https://chromewebstore.google.com/detail/schooltape/denkadefchjkchlefgfhdmabagdcefhf"><img alt="Chrome Web Store Users" src="https://img.shields.io/chrome-web-store/users/denkadefchjkchlefgfhdmabagdcefhf?style=for-the-badge&logo=GoogleChrome&logoColor=cad3f5&label=Users&labelColor=363a4f&color=7dc4e4"></a>
+	<img src="assets/previews/before-after.png"/>
 </p>
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/schooltape/schooltape/main/assets/previews/preview.webp"/>
-</p>
-
-<p align="center">
-  <a href="https://schooltape.github.io">Schooltape</a> is a free and open source extension for <a href="https://schoolbox.education/">Schoolbox</a>!
+  Better Schoolbox+ is a free and open source extension that restyles <a href="https://schoolbox.education/">Schoolbox</a> your way!
 </p>
 
 ## Previews
 
 <details>
-<summary>🌻 Latte</summary>
-<img src="https://raw.githubusercontent.com/schooltape/schooltape/main/assets/previews/latte.webp"/>
+<summary>🎨 Themes</summary>
+<img src="assets/previews/themes.png"/>
 </details>
 <details>
-<summary>🪴 Frappé</summary>
-<img src="https://raw.githubusercontent.com/schooltape/schooltape/main/assets/previews/frappe.webp"/>
+<summary>🖌️ Style picker</summary>
+<img src="assets/previews/style-picker.png"/>
 </details>
 <details>
-<summary>🌺 Macchiato</summary>
-<img src="https://raw.githubusercontent.com/schooltape/schooltape/main/assets/previews/macchiato.webp"/>
-</details>
-<details>
-<summary>🌿 Mocha</summary>
-<img src="https://raw.githubusercontent.com/schooltape/schooltape/main/assets/previews/mocha.webp"/>
+<summary>⚙️ Popup</summary>
+<img src="assets/previews/popup.png"/>
 </details>
 
 ## Features
 
-- **Schoolbox detection:** Automatic detection of any Schoolbox instance!
-- **Plugins:** Built with a plugin system in mind, allowing for easy extensibility.
-- **Themes:** Save your eyes from the harsh white of Schoolbox.
-- **Snippets:** Schooltape has a growing ecosystem of snippets, allowing for easy CSS modifications.
+- **Schoolbox detection:** works on any school's Schoolbox automatically.
+- **Main switch:** one lever to flip between your look and normal Schoolbox.
+- **Themes:** grey themes (Light Grey, Grey, Charcoal, Black) plus the Catppuccin pastels, with a choice of highlight colour.
+- **Layout templates:** Frosted glass, Gradient bars, Soft cards or Outline.
+- **Style picker:** click any part of Schoolbox and restyle it everywhere it appears.
+- **Backgrounds:** your own picture or a gentle animation.
+- **Layout controls:** hide, rename and reorder the top tabs, and fold sections of the left menu.
+- **Profiles:** save different setups and switch with one tap.
+- **Teacher content respected:** tables and coloured boxes teachers make keep their colours.
 
-## Wiki
-
-There is more information on [the website](https://schooltape.github.io/)!
+The school logo (top left) and your profile photo (top right) are left alone unless you choose to change them.
 
 ## Usage
 
-The extension is available on the Chrome Web Store and the Firefox Add-ons extension store. Click on your browser's badge below to install.
-
-<p align="center">
-  <a href="https://addons.mozilla.org/en-US/firefox/addon/schooltape/"><img src="https://img.shields.io/badge/Firefox_Add--ons-f5a97f?style=for-the-badge&logo=Firefox-Browser&logoColor=24273a"></a>
-  <a href="https://chromewebstore.google.com/detail/schooltape/denkadefchjkchlefgfhdmabagdcefhf"><img src="https://img.shields.io/badge/Chrome_Web_Store-b7bdf8?style=for-the-badge&logo=GoogleChrome&logoColor=24273a"></a>
-</p>
+Better Schoolbox+ is available on the Chrome Web Store.
 
 ### Manually
 
 ```bash
-git clone https://github.com/schooltape/schooltape.git
-cd schooltape
+git clone https://github.com/Tylerkinross-Dev/BetterSchoolboxPlus.git
+cd BetterSchoolboxPlus
 bun install
 ```
 
 #### Chrome
 
-1. Run `bun build`.
+1. Run `bun run build`.
 2. Open the Extensions page by navigating to `chrome://extensions`.
 3. Enable Developer Mode by flipping the toggle switch labelled **Developer mode**.
 4. Click the **Load unpacked** button and select the `dist/chrome-mv3` directory from the cloned repository.
-
-#### Firefox
-
-1. Run `bun zip:firefox`.
-2. Open the Add-ons page by navigating to `about:addons`.
-3. Click the cog/settings icon in line with the "Manage Your Extensions" heading, and select **Debug Add-ons**.
-4. Click the **Load Temporary Add-on...** button and select the `dist/schooltape-<version>-firefox.zip` file from the cloned repository.
 
 ## Development
 
 ### Setup
 
 ```bash
-git clone https://github.com/schooltape/schooltape.git
-cd schooltape
+git clone https://github.com/Tylerkinross-Dev/BetterSchoolboxPlus.git
+cd BetterSchoolboxPlus
 bun install
 ```
 
 ### Usage
 
-To launch a browser instance with the extension loaded and a Schoolbox page already opened, run `bun dev` for Chrome or `bun dev:firefox` for Firefox.
+To launch Chrome with the extension loaded, run `bun dev`.
 
 To build the extension, run either:
 
-- `bun build`, where the compiled extension will be available at `dist/chrome-mv3`...
-- or `bun zip:firefox`, where the compiled and _zipped_ extension can be found at `dist/schooltape-<version>-firefox.zip`.
+- `bun run build`, where the compiled extension will be available at `dist/chrome-mv3`...
+- or `bun run zip`, where the zipped extension ready for the Chrome Web Store can be found in `dist/`.
 
-### Publishing
+## 💝 Credits and license
 
-The [`bun wxt submit init` command](https://wxt.dev/get-started/publishing.html#automation) will walk you through each of the tokens that needs to be added for publishing to each store.
+Better Schoolbox+ is a modified version of [Schooltape](https://github.com/schooltape/schooltape) by [42willow](https://github.com/42willow) and contributors.
 
-## 💝 Thanks to
+Modified by [Tyler Kinross](https://tylerkinross.dev) in 2026: removed the links to the Schooltape website, message of the day, user snippets and Censor; added grey themes, profiles, a main switch and refresh button, layout templates, an element style picker, custom backgrounds, top tab and sidebar controls, and kept teachers' table and box colours; the logo and profile photo are left untouched by default.
 
-- [42willow](https://github.com/42willow)
+Like the original, it is free software under the GNU General Public License v3.0. See [LICENSE.md](LICENSE.md). Not affiliated with Schoolbox or Schooltape.

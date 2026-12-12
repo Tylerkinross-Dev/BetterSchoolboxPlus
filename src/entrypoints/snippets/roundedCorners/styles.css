@@ -9,16 +9,6 @@
 /* div#calendar-15403, TODO)) not sure if I need this
 .scrollable,
 section.content, */
-.tile,
-.button:not(.icon-search):not(.mark-all-read) {
-  border-radius: 10px !important;
-  overflow: clip;
-}
-
-/* advanced search button */
-.icon-search.button {
-  border-radius: 0px 0px 10px 10px !important;
-}
 .c-header-search__results {
   border: none !important;
 }
@@ -38,19 +28,6 @@ div[data-timetable-container] > section:has(.timetable) {
 #account-content,
 .f-dropdown {
   border-radius: 0px 0px 10px 10px !important;
-}
-/* see all notifications button */
-#message-list > li > a.button:not(.mark-all-read) {
-  border-radius: 0px 0px 10px 10px !important;
-}
-
-/* round action buttons */
-.actions-small-3 > nav a[class*="icon-"]:hover,
-.actions-small-3 > nav a[class^="icon-"]:hover,
-.island .row.actions-small-3 > nav a[class*="icon-"]:hover,
-.island .row.actions-small-3 > nav a[class^="icon-"]:hover,
-.left-off-canvas-menu .left-menu-dock:hover {
-  border-radius: 10px;
 }
 
 /* ----- notifications page ----- */
@@ -114,13 +91,6 @@ div[data-timetable-container] > section:has(.timetable) {
 /* ----- calendar page ----- */
 /* url:/calendar */
 
-/* buttons */
-.fc-button-group > button:first-child {
-  border-radius: 10px 0px 0px 10px;
-}
-.fc-button-group > button:last-child {
-  border-radius: 0px 10px 10px 0px;
-}
 
 /* ----- classes page ----- */
 /* url:/learning/classes */
@@ -175,8 +145,7 @@ div.columns .component-titlebar {
 .Schoolbox_Learning_Assessment_DueWork_Component_Homepage_Controller.component-container,
 .Schoolbox_Learning_Assessment_Task_Component_Homepage_Controller.component-container,
 .Schoolbox_Learning_Assessment_Quiz_Component_Homepage_Controller.component-container,
-.Component_Homepage_ImageController.component-container,
-.Schoolbox_Tile_Component_HomepageTileController {
+.Component_Homepage_ImageController.component-container {
   background: hsl(var(--ctp-accent));
   border-radius: 10px;
 }

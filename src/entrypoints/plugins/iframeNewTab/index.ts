@@ -39,8 +39,8 @@ function createIframeShortcut(href: string) {
 export default new Plugin(
   {
     id: ID,
-    name: "Iframe New Tab",
-    description: "Adds a shortcut to open all embedded iframes in a new tab.",
+    name: "Open Embeds in New Tab",
+    description: "Adds a button to open embedded documents and videos in their own tab.",
   },
   true,
   null,

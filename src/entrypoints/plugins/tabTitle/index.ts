@@ -12,8 +12,8 @@ export type Settings = {
 export default new Plugin<Settings>(
   {
     id: ID,
-    name: "Better Tab Titles",
-    description: "Improves the tab titles for easier navigation.",
+    name: "Clearer Tab Names",
+    description: "Gives browser tabs short, clear names like ‘Calendar’ instead of long Schoolbox titles.",
   },
   true,
   {

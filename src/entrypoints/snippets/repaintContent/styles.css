@@ -1,0 +1,22 @@
+/* the old way: repaint everything teachers write (tables, coloured boxes, coloured text) in theme
+   colours. for people who want everything to match and don't care about the year 12 banner */
+
+table * {
+  border: none !important;
+}
+
+table tr th,
+table tr td {
+  color: hsl(var(--ctp-text, 0, 0%, 92%)) !important;
+  background: hsl(var(--ctp-surface0, 0, 0%, 24%)) !important;
+}
+
+.island span[style]:not(a > span[style]):not(.tile > span[style]):not(.event-container > span[style]) {
+  color: hsl(var(--ctp-text, 0, 0%, 92%)) !important;
+  background-color: rgba(0, 0, 0, 0) !important;
+}
+
+article *:not(a):not(a *) {
+  background-color: transparent !important;
+  color: hsl(var(--ctp-text, 0, 0%, 92%)) !important;
+}
