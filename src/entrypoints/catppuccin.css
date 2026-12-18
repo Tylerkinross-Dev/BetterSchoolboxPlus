@@ -1,3 +1,33 @@
+/* schoolbox 26+ paints everything from --sbx-* tokens, so point its colours at the theme */
+:root {
+  --sbx-config-color-body-background: hsl(var(--ctp-base));
+  --sbx-config-color-accent: hsl(var(--ctp-accent));
+  --sbx-config-color-accent-text: hsl(var(--ctp-base));
+  --sbx-config-color-active: hsla(var(--ctp-accent), 0.18);
+  --sbx-config-color-menu-background: hsl(var(--ctp-mantle));
+  --sbx-config-color-menu-text: hsl(var(--ctp-text));
+  --sbx-config-color-menu-background-hover: hsl(var(--ctp-surface0));
+  --sbx-config-color-component-heading-background: hsl(var(--ctp-surface1));
+  --sbx-config-color-component-heading-text: hsl(var(--ctp-text));
+  --sbx-color-primary-background: hsl(var(--ctp-surface0));
+  --sbx-color-primary-background-alternate: hsl(var(--ctp-surface1));
+  --sbx-color-secondary-background: hsl(var(--ctp-mantle));
+  --sbx-color-primary-text: hsl(var(--ctp-text));
+  --sbx-color-secondary-text: hsl(var(--ctp-subtext0));
+  --sbx-color-border: hsl(var(--ctp-surface1));
+  --sbx-color-border-strong: hsl(var(--ctp-overlay0));
+  --sbx-color-image-placeholder-background: hsl(var(--ctp-surface2));
+  --sbx-color-loading-skeleton: hsl(var(--ctp-surface1));
+  --sbx-color-alert: hsl(var(--ctp-red));
+  --sbx-color-alert-text: hsl(var(--ctp-base));
+  --sbx-color-success: hsl(var(--ctp-green));
+  --sbx-color-success-text: hsl(var(--ctp-base));
+  --sbx-color-warning: hsl(var(--ctp-peach));
+  --sbx-color-warning-text: hsl(var(--ctp-base));
+  --sbx-color-in-progress: hsl(var(--ctp-blue));
+  --sbx-color-in-progress-text: hsl(var(--ctp-base));
+}
+
 body,
 :is(p, h1, h2, h3, h4):not([data-sbp-box] *),
 .tab-bar,

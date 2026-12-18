@@ -6,6 +6,11 @@ import { stopTeacherColours, watchTeacherColours } from "@/utils/teacherColours"
 import type { SettingsV2 } from "@/utils/storage";
 import { globalSettings } from "@/utils/storage";
 import themeCss from "./catppuccin.css?inline";
+import sbxTokensCss from "./sbxTokens.css?inline";
+
+// schoolbox 26+ keeps its design tokens (sizes, fonts, colours) in the sonar sheet we hold back,
+// so ship them ourselves first or core.css collapses to zero padding everywhere
+const BASE_CSS = sbxTokensCss + "\n" + themeCss;
 
 // anti-flicker hack: schoolbox used to flash its normal look before the theme kicked in.
 // so we keep a copy of the theme in the site's localStorage (instant, unlike extension storage)
@@ -100,7 +105,7 @@ function setStyle(kind: "base" | "colours", css: string) {
 }
 
 function applyTheme(colours: string) {
-  setStyle("base", themeCss);
+  setStyle("base", BASE_CSS);
   setStyle("colours", colours);
   blockSonar();
   enableMenuFix();
