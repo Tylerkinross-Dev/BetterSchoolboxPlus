@@ -28,6 +28,20 @@
   --sbx-color-in-progress-text: hsl(var(--ctp-base));
 }
 
+/* layout bits from the sonar sheet we hold back: top bar tabs fit their label instead of a fixed 80px slot */
+body.sbx-body #hybrid-bar .top-menu {
+  display: flex;
+  gap: var(--sbx-size-xs, 0.5rem);
+}
+body.sbx-body #hybrid-bar .top-menu li {
+  flex-shrink: 0;
+  width: auto;
+}
+body.sbx-body #hybrid-bar .top-menu li a {
+  padding-inline: var(--sbx-size-xs, 0.5rem);
+  white-space: nowrap;
+}
+
 body,
 :is(p, h1, h2, h3, h4):not([data-sbp-box] *),
 .tab-bar,
